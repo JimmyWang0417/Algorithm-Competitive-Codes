@@ -19,11 +19,29 @@
 - When synchronizing accepted submissions from an online judge, preserve every existing local solution. If a target problem already has a local file, do not replace or update it even when the remote accepted submission is newer.
 - When the remote account has multiple accepted submissions for one problem, use the accepted submission with the greatest submission ID, unless the judge provides a more authoritative chronological field.
 - Add a remote solution only when the corresponding local problem is missing. Recheck immediately before writing and never overwrite an existing file.
-- When browser automation must coexist with Cloudflare, use an ordinary Firefox window through desktop accessibility controls. Do not bypass or defeat Cloudflare, and stop on the first challenge instead of repeatedly asking for verification.
+- Contest directory naming first priority: use the official Universal Cup / QOJ contest title from the contest page or contest URL, matching existing siblings such as `The 5th Universal Cup. Stage 7: Grand Prix of Wuhan`. Do not invent shorthand folder names when the official UCUP or Grand Prix title is available on QOJ.
+- Only keep a non-UCUP Chinese or local contest directory name when that name is the contest’s own official title on the QOJ page (for example `乐山大奖赛`).
+- When renaming or adding contest directories under `Qingyu Online Judge/`, align with already correctly named siblings. Dedupe only when two folders are the **same contest / same problem set** (same QOJ contest or UCUP stage mirror of that contest)—not merely overlapping titles, same city, or similar years. Merge into the official UCUP/QOJ title folder by moving only missing problem files. On a same-letter filename collision, keep the file already in the official-named folder and drop the duplicate from the old folder; do not pick winners by comparing solution contents or matching personal/team AC source text. If the folders are not the same contest, leave both. After the old folder is drained, delete it.
+- When a team account (for example a Universal Cup team) has an accepted submission that the personal account lacks, submit that team source once onto the personal account for the same contest/problem. If the personal account already has an accepted submission for that problem, skip and treat the greatest personal submission ID as authoritative.
+- When browser automation must coexist with Cloudflare, use the Cursor built-in browser. Do not bypass or defeat Cloudflare; on a “Just a moment…” or other challenge page, stop that page and skip it instead of repeatedly asking for verification. Ordinary Firefox via desktop accessibility is acceptable only when the task explicitly requires it.
 - Keep browser usage bounded: after reading or processing a temporary tab, close it immediately so tabs do not accumulate.
 - For hacked submissions, use the links explicitly provided by the judge's system-message page as the authoritative list. Do not infer additional hacked submissions merely from mixed verdict history.
 - Start from each linked hacked source and make the smallest correction that preserves the author's naming, formatting, and abstraction style. Do not replace it wholesale with an unrelated accepted solution.
 - Never write account names, passwords, cookie values, remember tokens, session IDs, Cloudflare clearance values, or other authentication material into repository files, agent documentation, logs, commits, or final responses. Use temporary profiles and runtime parameters for account-specific state.
+
+### Anti-miss sync checklist (required; do not finish after sampling)
+
+Spot-checking recent personal ACs or “known” contests is insufficient and can miss older team ACs and partially-synced contests (for example Xi'an / contest 4593). Every sync run must follow this contest-complete process:
+
+1. Build the set of contests touched by personal **or** team ACs from user/team submission lists, contest standings, and/or per-contest problem status — **not** from local folder names alone.
+2. For each such contest: enumerate every problem with personal AC ∪ team AC (re-enumerate from the OJ; do not trust a prior “already present” list).
+3. Diff that AC set against local files under `Qingyu Online Judge/<official contest title>/` and save only missing problems (never overwrite).
+4. Diff the team AC set against the personal AC set; queue one personal submit for each team-only AC (skip if personal already has AC; greatest personal submission ID wins).
+5. Prefer the official UCUP/QOJ contest title for folders; rename/merge same-contest wrong-name siblings without overwrite (keep-side wins on filename collision; no content/AC matching).
+6. Record progress by **contest ID** so a run can resume without re-assuming a contest is done. Prefer updating this AGENTS checklist / noting completed contest IDs in the agent return over inventing large new tooling; a tiny machine-readable checklist is optional only if it clearly prevents misses and contains no secrets.
+7. Cloudflare: stop-and-skip that URL; fetch sources from love-qingyu when available; never bypass CF.
+
+A sync is incomplete until every contest in the touched set has been fully enumerated and diffed as above. Do not mark the task finished after only processing recent submissions.
 
 ## Chinese Mathematical Tutorial Style
 
