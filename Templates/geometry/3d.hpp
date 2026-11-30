@@ -181,7 +181,7 @@ namespace threeDimension
         }
     };
     // polygon
-    typedef vector<p3> polygon;
+    using polygon = vector<p3>;
     auto vectorArea2(const polygon &p)
     {
         p3 res = p3();
@@ -194,7 +194,7 @@ namespace threeDimension
         return abs(vectorArea2(p)) / 2;
     }
     // polyhedron
-    typedef vector<polygon> polyhedron;
+    using polyhedron = vector<polygon>;
     auto reorient(polyhedron &p)
     {
         int n = (int)p.size();

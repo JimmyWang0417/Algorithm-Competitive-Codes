@@ -258,7 +258,10 @@
     "editor.detectIndentation": false,
     "editor.insertSpaces": true,
     "editor.tabSize": 4,
-    "C_Cpp.errorSquiggles": "enabled",
+    "C_Cpp.intelliSenseEngine": "disabled",
+    "C_Cpp.errorSquiggles": "disabled",
+    "clangd.enable": true,
+    "clangd.fallbackFlags": ["-std=c++23", "-pthread", "-DPAPERDOG", "-D__float80=long double"],
     // typst
     "[typst]": {
         "editor.tabSize": 4,

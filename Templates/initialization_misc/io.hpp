@@ -1,13 +1,14 @@
 #include <bits/stdc++.h>
+#include <ext/pb_ds/assoc_container.hpp>
+#include <ext/pb_ds/priority_queue.hpp>
 using namespace std;
-typedef int64_t i64;
-typedef uint64_t u64;
-typedef __int128_t i128;
-typedef __uint128_t u128;
-typedef __float80 f80;
-typedef __float128 f128;
+using i64 = int64_t;
+using u64 = uint64_t;
+using i128 = __int128_t;
+using u128 = __uint128_t;
+using f80 = __float80;
+using f128 = __float128;
 constexpr int mod = 998244353;
-
 template <typename T = int>
 constexpr auto quickpow(i64 a, T b = mod - 2)
 {
@@ -21,7 +22,6 @@ constexpr auto quickpow(i64 a, T b = mod - 2)
     }
     return res;
 }
-
 struct Main
 {
     Main()

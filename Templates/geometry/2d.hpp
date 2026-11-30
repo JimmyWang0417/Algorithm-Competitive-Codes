@@ -1,11 +1,3 @@
-namespace std
-{
-    template <typename T>
-    auto operator<=>(const complex<T> &lhs, const complex<T> &rhs)
-    {
-        return pair{lhs.real(), lhs.imag()} <=> pair{rhs.real(), rhs.imag()};
-    }
-}
 namespace twoDimension
 {
     constexpr double eps = 1e-9;
@@ -14,7 +6,7 @@ namespace twoDimension
         return x < -eps ? -1 : (x > eps ? 1 : 0);
     };
     // point
-    typedef complex<double> p2;
+    using p2 = complex<double>;
     auto dot(p2 lhs, p2 rhs)
     {
         return (conj(lhs) * rhs).real();
@@ -61,6 +53,22 @@ namespace twoDimension
             swap(b, c);
         return orient(a, b, p) >= 0 && orient(a, p, c) >= 0;
     }
+    auto cmpAngle(p2 lhs, p2 rhs)
+    {
+        auto bucket = [](p2 p)
+        {
+            auto y = p.imag();
+            if (y == 0)
+                return p.real() < 0 ? 2 : 0;
+            return y > 0 ? 1 : 3;
+        };
+        auto a = bucket(lhs), b = bucket(rhs);
+        return a != b ? a < b : cross(lhs, rhs) > 0;
+    }
+    auto cmpXY = [](auto x, auto y)
+    {
+        return pair{x.real(), x.imag()} < pair{y.real(), y.imag()};
+    };
     // line
     struct line
     {
@@ -152,7 +160,7 @@ namespace twoDimension
         auto [x, y] = properInter(a, b, c, d);
         if (x)
             return {y};
-        set<p2> se;
+        set<p2, decltype(cmpXY)> se(cmpXY);
         if (onSegment(c, d, a))
             se.insert(a);
         if (onSegment(c, d, b))
@@ -253,7 +261,7 @@ namespace twoDimension
             return {};
     }
     // polygon
-    typedef vector<p2> polygon;
+    using polygon = vector<p2>;
     double areaPolygon(const polygon &p)
     {
         double area = 0;
@@ -293,7 +301,7 @@ namespace twoDimension
     // half convex hull
     auto halfConvexHull(polygon p) // 下凸包，逆时针给出
     {
-        sort(p.begin(), p.end());
+        sort(p.begin(), p.end(), cmpXY);
         polygon st;
         for (auto q : p)
         {
@@ -317,7 +325,7 @@ namespace twoDimension
         return c;
     }
     // full convex hull
-    auto adjust(polygon &p) { rotate(p.begin(), min_element(p.begin(), p.end()), p.end()); }
+    auto adjust(polygon &p) { rotate(p.begin(), min_element(p.begin(), p.end(), cmpXY), p.end()); }
     auto convexHull(polygon p) // 逆时针给出点
     {
         adjust(p);

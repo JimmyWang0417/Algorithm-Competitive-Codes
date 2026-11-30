@@ -483,7 +483,7 @@ namespace polynomial
                 B.emplace_back(G[i]);
             return bostanMori(n / 2, A, B);
         }
-        typedef vector<poly> vpoly;
+        using vpoly = vector<poly>;
         auto friend operator*(const vpoly &a, const vpoly &b)
         {
             if (a.empty() || b.empty())
